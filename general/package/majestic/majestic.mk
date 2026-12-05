@@ -20,6 +20,13 @@ MAJESTIC_DEPENDENCIES += \
 	json-c \
 	zlib
 
+# Patch Majestic MIC input mode: IN1 -> IN_D
+define MAJESTIC_PATCH_IN_D
+	python3 $(MAJESTIC_PKGDIR)/patch_in_d.py $(@D)/majestic
+endef
+
+MAJESTIC_POST_PATCH_HOOKS += MAJESTIC_PATCH_IN_D
+
 define MAJESTIC_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 755 -d $(TARGET_DIR)/etc/init.d
 	$(INSTALL) -m 755 -t $(TARGET_DIR)/etc/init.d $(MAJESTIC_PKGDIR)/files/S95majestic
