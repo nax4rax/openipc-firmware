@@ -297,7 +297,7 @@ insert_sns()
 
 	ov2718_i2c|ov2735_i2c)
 			bus_type="i2c";
-			pinmux_mode="i2c_mipi";
+			pinmux_mode="i2c_dc";
 			sensor_clk_freq=24000000;
 			intf_mode="default";
 			if [ ${chipid} = "hi3516ev100" ]; then
